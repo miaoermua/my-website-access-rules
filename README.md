@@ -1,9 +1,5 @@
-# fuck-pcdn
+# my-website-access-rules
 
-阻止来自 PCDN 攻击者对您的 CDN 进行不限于刷流量等行为
+托管使用 Agent 或人工，阻止那些来自恶意流量的 IP 段。
 
-## 使用方法
-
-添加 blacklist.txt 中的IP地址段到您 CDN 的黑名单 IP 中即可
-
-欢迎 PR 新的地址段，我们一起努力！
+仅个人记录托管使用，你也可以跟进参与维护，此源码不会提交上游。
