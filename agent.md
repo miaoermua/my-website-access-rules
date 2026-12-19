@@ -4,7 +4,8 @@
 
 ## 仓库结构
 
-- `blacklist.txt` — 按时间/来源分组的攻击 IP / 网段黑名单（CIDR 格式，支持 IPv4 与 IPv6）。
+- `historical.txt` — 历史黑名单，已不再生效的攻击 IP / 网段（CIDR 格式，支持 IPv4 与 IPv6），仅供参考。
+- `active.txt` — 激活黑名单，当前生效的攻击 IP / 网段，需同步到 EdgeOne 拦截（CIDR 格式，支持 IPv4 与 IPv6）。
 - `RULE.md` — 封禁判断原则（“个别不杀，一群一起就是有问题的”）。
 - `agent.md` — 本文档，供代理/运维参考。
 
@@ -20,9 +21,9 @@
 
 ## 拦截流程（EdgeOne）
 
-当 `blacklist.txt` 新增 IP 段后，按以下步骤同步到 EdgeOne：
+当 `active.txt` 新增 IP 段后，按以下步骤同步到 EdgeOne：
 
-1. **读取黑名单**：解析 `blacklist.txt`，提取待封禁的 CIDR 段。
+1. **读取黑名单**：解析 `active.txt`，提取待封禁的 CIDR 段。
 2. **原则校验**：仅封禁成群（≥3–4 个连续 IP）且流量大的段；单个 IP、或带正常 Referer（如 FreshRSS 抓 `/feed`、`/atom.xml`）的不封。详见 `RULE.md`。
 3. **查询当前安全策略**：对每个 ZoneId 调用 `DescribeSecurityPolicy`（`Entity=ZoneDefaultPolicy`），获取现有 v4/v6 拦截规则。
    - `ModifySecurityPolicy` 需同时传入 `SecurityConfig '{}'`。
@@ -54,10 +55,10 @@
 
 ## 提交规范
 
-对 `blacklist.txt` 的变更需以英文 commit message 提交并 push 到 `main` 分支，示例：
+对 `historical.txt` / `active.txt` 的变更需以英文 commit message 提交并 push 到 `main` 分支，示例：
 
 ```
-chore(blacklist): add China Mobile PCDN block 2409:8754:8450:10::/64
+chore(blacklist): add China Mobile PCDN block 2409:8754:8450:10::/64 to active.txt
 ```
 
 ## 注意事项
